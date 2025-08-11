@@ -1,5 +1,6 @@
 "use client";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@radix-ui/react-dropdown-menu';
+import { Dialog as Modal, DialogContent as ModalContent } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 import { Link2, Video, Plus, LinkIcon, Copy } from 'lucide-react';
@@ -16,6 +17,7 @@ import Loader from "@/app/components/Loader";
 const MeetingActions = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isNewMeetingOpen, setIsNewMeetingOpen] = useState(false);
   const [baseUrl, setBaseUrl] = useState("");
   const router = useRouter();
   const [GeneratedMeetingUrl, setGeneratedMeetingUrl] = useState("");
@@ -61,30 +63,25 @@ const MeetingActions = () => {
     <>
     {isLoading && <Loader/>}
       <div className='flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mt-6 relative z-10'>
-        <div className="relative">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button className='w-full sm:w-auto' size="lg">
-                <Video className='w-5 h-5 mr-2' />
-                New meeting
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-              className="backdrop-blur-md bg-white/30 dark:bg-gray-900/30 border border-white/20 dark:border-gray-700/30 shadow-lg rounded-xl p-2 min-w-[220px] mt-2"
-              sideOffset={8}
-              align="start"
-              style={{ zIndex: 50, position: 'absolute' }}
-            >
-              <DropdownMenuItem className="flex items-center px-3 py-2 rounded-lg hover:bg-white/40 hover:backdrop-blur-sm transition" onClick={handleCreateMeetingforLater}>
+        <div>
+          <Button className='w-full sm:w-auto' size="lg" onClick={() => setIsNewMeetingOpen(true)}>
+            <Video className='w-5 h-5 mr-2' />
+            New meeting
+          </Button>
+          <Modal open={isNewMeetingOpen} onOpenChange={setIsNewMeetingOpen}>
+            <ModalContent className="max-w-xs w-full rounded-xl p-6 flex flex-col gap-4 items-center">
+              <h3 className="text-xl font-semibold mb-2 text-gray-900 dark:text-white">Start a New Meeting</h3>
+              <Button className="w-full" onClick={() => { setIsNewMeetingOpen(false); handleCreateMeetingforLater(); }}>
                 <Link2 className='w-4 h-4 mr-2' />
                 Create a meeting for later
-              </DropdownMenuItem>
-              <DropdownMenuItem className="flex items-center px-3 py-2 rounded-lg hover:bg-white/40 hover:backdrop-blur-sm transition" onClick={handleStartMeeting}>
+              </Button>
+              <Button className="w-full" onClick={() => { setIsNewMeetingOpen(false); handleStartMeeting(); }}>
                 <Plus className='w-4 h-4 mr-2' />
-                <span>Start an instant meeting</span>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+                Start an instant meeting
+              </Button>
+              <Button className="w-full mt-2" variant="ghost" onClick={() => setIsNewMeetingOpen(false)}>Cancel</Button>
+            </ModalContent>
+          </Modal>
         </div>
         <div className='flex w-full sm:w-auto relative'>
           <span className='absolute left-2 top-1/2 transform -translate-y-1/2'>

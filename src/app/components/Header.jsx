@@ -106,11 +106,7 @@ const Header = () => {
                             </h1>
                         </div>
                         <div className='flex mb-4'>
-                            <Button className='w-1/2 h-14 rounded-l-full' variant='outline'>
-                                <Plus className='h-4 w-4 mr-2' />
-                                Add Account
-                            </Button>
-                            <Button className='w-1/2 h-14 rounded-r-full' variant='outline' onClick={handleLogout}>
+                            <Button className='w-full h-14 ' variant='outline' onClick={handleLogout}>
                                 <LogOut className='h-4 w-4 mr-2' />
                                 SignOut
                             </Button>
